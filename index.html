@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Feed - Modern Aquatic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-700">
+
+    <div class="bubbles">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    </div>
+
+    <header class="glass z-10 px-8 py-4 flex justify-between items-center m-4 rounded-2xl">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-blue-600 to-cyan-400 text-white p-3 rounded-xl shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-water text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-cyan-600">SmartPakan</h1>
+                <p class="text-xs text-slate-500 font-medium tracking-wide">AQUATIC IOT SYSTEM</p>
+            </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 px-4 py-2 bg-white/50 rounded-full text-sm font-semibold text-blue-800 border border-white">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            System Online
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Kolam Saya</h2>
+                <div class="h-1 flex-1 bg-gradient-to-r from-blue-300/50 to-transparent rounded-full"></div>
+            </div>
+            
+            <div id="fishGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 pb-10">
+                
+                <div onclick="openModalForAdd()" class="glass glass-card group cursor-pointer rounded-3xl flex flex-col items-center justify-center h-[280px] transition-all duration-300 border-2 border-dashed border-blue-300/50 hover:border-blue-400">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-blue-100 to-cyan-50 rounded-full flex items-center justify-center text-4xl text-blue-500 mb-4 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <span class="font-bold text-lg text-blue-800 group-hover:text-blue-600">Tambah Kolam</span>
+                    <span class="text-xs text-slate-400 mt-1">Setup ikan baru</span>
+                </div>
+
+                </div>
+        </div>
+    </main>
+
+    <div id="fishFormModal" class="fixed inset-0 bg-slate-900/40 hidden items-center justify-center z-50 backdrop-blur-sm transition-opacity p-4">
+        <div class="glass bg-white/90 rounded-3xl shadow-2xl w-full max-w-md p-8 transform scale-95 transition-transform border border-white">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="text-2xl font-bold text-slate-800">Data Ikan</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form onsubmit="saveFish(event)" class="space-y-5">
+                <div class="border-2 border-dashed border-blue-200 bg-blue-50/50 rounded-2xl h-40 flex flex-col items-center justify-center cursor-pointer hover:bg-blue-50 relative overflow-hidden group">
+                    <input type="file" id="inputImage" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="previewImage(this)">
+                    <div id="imagePreviewContainer" class="hidden absolute inset-0 w-full h-full">
+                        <img id="imagePreviewImg" src="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                             <span class="text-sm font-medium"><i class="fa-solid fa-camera mr-2"></i>Ganti Foto</span>
+                        </div>
+                    </div>
+                    <div id="imageUploadPlaceholder" class="text-center text-blue-400">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Upload Foto Ikan</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Jenis Ikan</label>
+                    <select id="inputType" onchange="checkCustomType()" class="w-full bg-white/80 border border-blue-200 text-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:border-transparent outline-none transition-all shadow-sm">
+                        <option value="Lele">Lele</option>
+                        <option value="Nila">Nila</option>
+                        <option value="Mas">Mas</option>
+                        <option value="Koi">Koi</option>
+                        <option value="Gabus">Gabus</option>
+                        <option value="Lainnya">Lainnya...</option>
+                    </select>
+                    <input type="text" id="customTypeInput" placeholder="Nama jenis ikan..." class="hidden w-full mt-3 bg-white border border-blue-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-400 outline-none animate-fadeIn">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Umur (Hari)</label>
+                        <input type="number" id="inputAge" class="w-full bg-white/80 border border-blue-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-400 outline-none text-center font-bold text-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Jumlah</label>
+                        <input type="number" id="inputQty" class="w-full bg-white/80 border border-blue-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-400 outline-none text-center font-bold text-slate-700">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSaveButton" class="w-full text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 font-bold rounded-xl text-sm px-5 py-4 shadow-lg shadow-blue-500/40 transition-all transform hover:scale-[1.02] mt-2">
+                    Simpan Data
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="sidebarOverlay" onclick="closeSidebar()" class="fixed inset-0 bg-slate-900/20 hidden z-40 backdrop-blur-[2px]"></div>
+    
+    <div id="sidebar" style="width: 420px;" class="fixed top-0 right-0 h-full glass border-l border-white/60 shadow-2xl transform translate-x-full transition-transform duration-500 z-50 flex flex-col max-w-[90vw] min-w-[320px]">
+        <div id="sidebarResizer" class="absolute top-0 left-0 w-1.5 h-full cursor-ew-resize hover:bg-blue-400/50 z-50 transition-colors"></div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar">
+            <div class="relative h-64 shrink-0">
+                <img id="sidebarImage" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
+                
+                <button onclick="closeSidebar()" class="absolute top-4 right-4 bg-white/20 hover:bg-white/40 backdrop-blur-md text-white rounded-full w-10 h-10 flex items-center justify-center transition-all z-10"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="absolute bottom-0 left-0 w-full p-8">
+                    <h2 id="sidebarTitle" class="text-4xl font-bold text-white mb-2 drop-shadow-md">Nama Ikan</h2>
+                    <div class="flex gap-4">
+                        <span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-sm border border-white/20 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-day text-cyan-300"></i> <span id="sidebarAge">0</span> Hari
+                        </span>
+                        <span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-sm border border-white/20 flex items-center gap-2">
+                            <i class="fa-solid fa-fish text-cyan-300"></i> <span id="sidebarQty">0</span> Ekor
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-8">
+                <div class="bg-white/60 backdrop-blur-sm p-6 rounded-3xl border border-white shadow-sm">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center text-xl shadow-sm">
+                            <i class="fa-solid fa-burger"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Pakan Manual</h4>
+                            <p class="text-xs text-slate-500">Beri makan di luar jadwal</p>
+                        </div>
+                    </div>
+                    <button id="feedBtn" class="w-full bg-white border border-slate-200 text-slate-700 hover:text-orange-600 hover:border-orange-200 font-bold py-4 px-4 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 group">
+                        <i class="fa-solid fa-power-off group-hover:rotate-90 transition-transform"></i>
+                        <span>Beri Makan Sekarang</span>
+                    </button>
+                    <p id="feedStatus" class="text-xs text-center mt-3 font-medium text-slate-400">Status: Siaga</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-robot text-blue-500"></i> Otomatisasi
+                        </h3>
+                        <div class="flex items-center gap-3 bg-white/50 px-3 py-1.5 rounded-full border border-white/50 shadow-sm">
+                            <span id="autoStatusLabel" class="text-xs font-bold text-slate-400">OFF</span>
+                            <div class="relative inline-block w-10 h-5">
+                                <input type="checkbox" id="autoScheduleToggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-slate-200 appearance-none cursor-pointer left-0 z-10" onchange="toggleAutoSchedule()"/>
+                                <label for="autoScheduleToggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-200 cursor-pointer"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheduleForm" class="opacity-50 pointer-events-none transition-all duration-300">
+                        <div class="bg-white/60 backdrop-blur-sm p-6 rounded-3xl border border-white mb-4">
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-3">Sesi Makan per Hari</label>
+                            <input type="number" id="sessionCount" min="1" max="10" value="1" class="w-full bg-white border border-slate-200 rounded-xl p-3 text-center font-bold text-slate-700 focus:ring-2 focus:ring-blue-400 outline-none" onchange="generateSessionInputs()">
+                        </div>
+
+                        <div id="sessionContainer" class="space-y-3 mb-6"></div>
+                        
+                        <button onclick="saveSchedule()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-slate-500/30 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan & Aktifkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
